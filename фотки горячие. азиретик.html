@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Отзывы • 4772</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: #0a0a0a;
+            border-radius: 48px 48px 32px 32px;
+            padding: 30px 25px 40px;
+            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(255,255,255,0.05);
+            border: 1px solid #333;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: #fff;
+            font-size: 2rem;
+        }
+
+        .badge-telegram {
+            background: #1a1a1a;
+            padding: 10px 20px;
+            border-radius: 60px;
+            border: 1px solid #444;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .badge-telegram i {
+            color: #2f8cf0;
+            font-size: 1.4rem;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px 10px;
+            background: #111;
+            border-radius: 60px;
+            padding: 18px 20px;
+            margin: 15px 0 30px;
+            border: 1px solid #333;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 1.1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-item i {
+            color: #fff;
+            font-size: 1.8rem;
+            width: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: #fff;
+            margin-right: 4px;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        .telegram-btn-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 32px;
+        }
+
+        .telegram-btn {
+            background: #1a1a1a;
+            padding: 18px 48px;
+            border-radius: 120px;
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            border: 1px solid #555;
+            box-shadow: 0 8px 0 #000, 0 12px 28px -8px #000000cc;
+            text-decoration: none;
+            transition: all 0.08s linear;
+        }
+
+        .telegram-btn i {
+            color: #2b96f0;
+            font-size: 2.2rem;
+        }
+
+        .telegram-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #000;
+        }
+
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 15px 0 20px;
+        }
+
+        .reviews-title {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid #fff;
+            padding-left: 20px;
+        }
+
+        .reviews-title i {
+            color: #fff;
+            font-size: 1.6rem;
+        }
+
+        .reviews-title span {
+            background: #222;
+            padding: 5px 18px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            border: 1px solid #444;
+        }
+
+        .add-review-btn {
+            background: transparent;
+            padding: 10px 24px;
+            border-radius: 60px;
+            border: 1px solid #fff;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .add-review-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .add-review-btn i {
+            font-size: 1.1rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 8px;
+            max-height: 650px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .reviews-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+        .reviews-grid::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 20px;
+        }
+        .reviews-grid::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 20px;
+            border: 1px solid #222;
+        }
+
+        .review-card {
+            background: #111;
+            border-radius: 24px;
+            padding: 22px 20px;
+            border: 1px solid #333;
+            box-shadow: 0 8px 12px -6px #00000077;
+            transition: 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .review-card:hover {
+            border-color: #666;
+            background: #1a1a1a;
+        }
+
+        .review-card.new-review {
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255,255,255,0.15);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 40px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+            border: 1px solid #444;
+            flex-shrink: 0;
+        }
+
+        .review-username {
+            color: #5b9cf5;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: #1f2b3f;
+            padding: 2px 12px;
+            border-radius: 20px;
+            border: 1px solid #2f4b70;
+        }
+
+        .review-date {
+            color: #aaa;
+            font-size: 0.75rem;
+            margin-left: auto;
+            background: #1a1a1a;
+            padding: 2px 12px;
+            border-radius: 50px;
+            border: 1px solid #333;
+        }
+
+        .review-text {
+            color: #eee;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-top: 4px;
+            word-break: break-word;
+        }
+
+        .review-text .mention {
+            color: #5b9cf5;
+            font-weight: 500;
+            background: #1f2b3f;
+            padding: 0 6px;
+            border-radius: 12px;
+            border: 1px solid #2f4b70;
+        }
+
+        .review-stars {
+            color: #fff;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            color: #aaa;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+            padding-top: 24px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            color: #fff;
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000cc;
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #111;
+            border-radius: 32px;
+            padding: 35px 30px;
+            max-width: 480px;
+            width: 100%;
+            border: 1px solid #444;
+            box-shadow: 0 30px 60px #000000ee;
+        }
+
+        .modal h2 {
+            color: #fff;
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        .modal .sub {
+            color: #aaa;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .modal label {
+            color: #ccc;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: block;
+            margin: 12px 0 4px;
+        }
+
+        .modal input, .modal textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            background: #222;
+            border: 1px solid #444;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .modal input:focus, .modal textarea:focus {
+            border-color: #fff;
+        }
+
+        .modal textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal .stars-select {
+            display: flex;
+            gap: 8px;
+            margin: 6px 0 12px;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .modal .stars-select .star {
+            color: #555;
+            transition: 0.15s;
+            user-select: none;
+        }
+
+        .modal .stars-select .star.active {
+            color: #fff;
+            text-shadow: 0 0 12px rgba(255,255,255,0.3);
+        }
+
+        .modal .stars-select .star:hover {
+            transform: scale(1.15);
+        }
+
+        .modal .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal .btn-row button {
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.15s;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .modal .btn-submit {
+            background: #fff;
+            color: #000;
+        }
+
+        .modal .btn-submit:hover {
+            transform: scale(1.02);
+        }
+
+        .modal .btn-cancel {
+            background: #222;
+            color: #aaa;
+            border: 1px solid #444;
+        }
+
+        .modal .btn-cancel:hover {
+            background: #333;
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 20px 14px; }
+            .logo h1 { font-size: 1.8rem; }
+            .badge-telegram { padding: 6px 14px; font-size: 0.9rem; }
+            .stats-grid { border-radius: 30px; padding: 14px 10px; }
+            .stat-number { font-size: 1.4rem; }
+            .telegram-btn { padding: 14px 24px; font-size: 1.2rem; gap: 12px; }
+            .telegram-btn i { font-size: 1.8rem; }
+            .reviews-grid { grid-template-columns: 1fr; max-height: 500px; }
+            .reviews-header { flex-direction: column; align-items: stretch; }
+            .add-review-btn { justify-content: center; }
+            .modal { padding: 25px 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <div class="logo">
+            <h1><i class="fas fa-crown"></i> Gram Trust</h1>
+        </div>
+        <div class="badge-telegram">
+            <i class="fab fa-telegram-plane"></i>
+            <span>@Tenedea</span>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-item">
+            <i class="fas fa-handshake"></i>
+            <span><span class="stat-number">4700+</span> <span class="stat-label">сделок</span></span>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-coins"></i>
+            <span><span class="stat-number">20 000</span> <span class="stat-label">Gram</span></span>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-clock"></i>
+            <span><span class="stat-number">3</span> <span class="stat-label">года в сфере</span></span>
+        </div>
+    </div>
+
+    <div class="telegram-btn-wrap">
+        <a href="https://t.me/Tenedea" target="_blank" class="telegram-btn" rel="noopener">
+            <i class="fab fa-telegram-plane"></i> Перейти в Telegram
+        </a>
+    </div>
+
+    <div class="reviews-header">
+        <div class="reviews-title">
+            <i class="fas fa-comment-dots"></i>
+            Отзывы <span id="reviewCounter">4772</span>
+        </div>
+        <button class="add-review-btn" id="openModalBtn">
+            <i class="fas fa-plus-circle"></i> Оставить отзыв
+        </button>
+    </div>
+
+    <div class="reviews-grid" id="reviewsContainer"></div>
+
+    <div class="footer-note">
+        <span><i class="fas fa-check-circle"></i> 4772 реальных отзыва</span>
+        <span><i class="fas fa-shield-alt"></i> Проверено сообществом</span>
+        <span><i class="fas fa-star"></i> 4.9 / 5.0</span>
+    </div>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <h2>✍️ Оставить отзыв</h2>
+        <div class="sub">Поделитесь впечатлением о работе с @Tenedea</div>
+
+        <label for="reviewUsername">Ваш Telegram</label>
+        <input type="text" id="reviewUsername" placeholder="@ваш_юзернейм" value="">
+
+        <label for="reviewText">Текст отзыва</label>
+        <textarea id="reviewText" placeholder="Напишите, как прошла сделка..."></textarea>
+
+        <label>Оценка</label>
+        <div class="stars-select" id="starsSelect">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn-cancel" id="closeModalBtn">Отмена</button>
+            <button class="btn-submit" id="submitReviewBtn">Отправить</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const TOTAL_REVIEWS = 4772;
+
+        // Только юзернеймы (без имён)
+        const usernames = [
+            'crypto_king', 'gram_expert', 'trader_life', 'hodl_master', 'btc_fan',
+            'eth_wizard', 'solana_pro', 'nft_collector', 'defi_guru', 'web3_builder',
+            'miner_2024', 'swap_master', 'liquidity_pro', 'stake_holder', 'yield_farmer',
+            'bridge_runner', 'oracle_whisperer', 'zk_rollup', 'layer2_fan', 'dapp_developer',
+            'smart_contract', 'validator_max', 'relay_hero', 'consensus_chief', 'genesis_block',
+            'moon_shot', 'diamond_hands', 'paper_trader', 'blockchain_boss', 'token_master',
+            'defi_warrior', 'nft_god', 'web3_nomad', 'crypto_sage', 'ledger_lord',
+            'hash_hunter', 'block_explorer', 'gas_optimizer', 'dex_swapper', 'lending_pro',
+            'stable_king', 'ape_holder', 'whale_watcher', 'pump_finder', 'dump_avoider'
+        ];
+
+        const randomUsernames = [...usernames];
+
+        const reviewTemplates = [
+            'Всё супер! Сделка прошла идеально, получил {coins} вовремя. Отдельное спасибо {mention}!',
+            'Отличный сервис, уже {deals} сделок с {mention}, ни разу не подвели. Рекомендую!',
+            'Очень доволен, вывел {coins} за 5 минут. Лучший обменник, спасибо {mention}!',
+            'Работаем уже больше года с {mention}, стабильно и честно. Огромное спасибо!',
+            'Быстро, надёжно, без лишних вопросов. Моя рекомендация, {mention} топ.',
+            'Лучшая платформа для обмена Gram. Всё чётко, спасибо команде {mention}!',
+            'Сначала сомневался, но теперь только тут. Вывод мгновенный, поддержка {mention} — супер.',
+            'Оформлял сделку на {sum} Gram — всё чисто, без задержек. {mention} профи!',
+            'Уже 5-й раз пользуюсь, ни разу не пожалел. Советую друзьям, особенно {mention}.',
+            'Вежливые менеджеры, быстрый ответ, честные курсы. 5 баллов, спасибо {mention}!',
+            'Отличная работа, ребята знают своё дело. Сделок уже {deals}+. {mention} — лучший!',
+            'Забрал {coins} за пару минут. Доверие на 100%, благодарю {mention}.',
+            'Очень удобный сервис, интуитивно понятно. Сделка прошла без проблем, {mention} помог.',
+            'Профессиональный подход, всё прозрачно. Останусь с вами, {mention} красавчик.',
+            'Лучшие условия на рынке, проверено временем. 3 года работы — не шутка, {mention} знает дело.',
+            'Мгновенный вывод, отличная поддержка. Буду обращаться ещё, спасибо {mention}!',
+            'Сумму {sum} Gram перевели сразу, без всяких задержек. Спасибо {mention} и всей команде!',
+            'Нравится подход к клиентам, всегда на связи. Удачи в развитии, {mention}!',
+            'Ребята — профи, сделали всё быстро. Очень доволен, {mention} — огонь!',
+            'Советую всем, кто ищет надёжный обмен. Проверено лично, {mention} не подведёт.',
+            'Обратился к {mention} по рекомендации — не пожалел. Сделка на {sum} Gram прошла отлично!',
+            'Спасибо {mention} за быстрый вывод! Уже {deals} сделок и все идеально.',
+            'Работа с {mention} — это уровень. Получил {coins} за 3 минуты. Всем советую!',
+            'Лучший обменник в Telegram! {mention} всегда на связи и решает любые вопросы.'
+        ];
+
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function randomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        // Генерируем упоминания: ОБЯЗАТЕЛЬНО @Tenedea + 0-2 рандомных
+        function generateMentions() {
+            let mentions = ['@Tenedea']; // ВСЕГДА есть
+            const count = randomInt(0, 2);
+            const shuffled = [...randomUsernames].sort(() => Math.random() - 0.5);
+            for (let i = 0; i < count && i < shuffled.length; i++) {
+                mentions.push('@' + shuffled[i]);
+            }
+            return mentions.sort(() => Math.random() - 0.5);
+        }
+
+        function generateReviews(count) {
+            const reviews = [];
+            const usedIds = new Set();
+            for (let i = 0; i < count; i++) {
+                let id;
+                do {
+                    id = Date.now() + i + Math.random() * 10000;
+                } while (usedIds.has(id));
+                usedIds.add(id);
+
+                const username = '@' + randomItem(usernames);
+
+                const daysAgo = randomInt(1, 180);
+                const date = new Date();
+                date.setDate(date.getDate() - daysAgo);
+                const dateStr = date.toLocaleDateString('ru-RU', { day: '2-digit', month: 'long', year: 'numeric' });
+
+                let template = randomItem(reviewTemplates);
+                const coinsVal = randomInt(100, 1500);
+                const dealsVal = randomInt(10, 300);
+                const sumVal = randomInt(500, 8000);
+
+                const mentions = generateMentions();
+                let mentionStr = '@Tenedea';
+                let mentionStr2 = mentions.length > 1 ? mentions[1] : '@Tenedea';
+
+                template = template.replace(/{coins}/g, `${coinsVal} Gram`)
+                    .replace(/{deals}/g, `${dealsVal}`)
+                    .replace(/{sum}/g, `${sumVal}`)
+                    .replace(/{mention}/g, mentionStr)
+                    .replace(/{mention2}/g, mentionStr2);
+
+                if (!template.includes('@Tenedea')) {
+                    template += ' Спасибо @Tenedea!';
+                }
+
+                const avatarIcons = ['👤', '⭐', '🔥', '💎', '🚀', '🤝', '✅', '✨', '💪', '🏆'];
+                const avatarIcon = randomItem(avatarIcons);
+
+                reviews.push({
+                    id: id,
+                    username: username,
+                    date: dateStr,
+                    text: template,
+                    stars: 5,
+                    avatar: avatarIcon,
+                    isNew: false
+                });
+            }
+            return reviews;
+        }
+
+        let reviewsData = [];
+        const STORAGE_KEY = 'gram_reviews_data_v2';
+
+        function loadReviews() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        // Миграция: заменяем все @Marderial на @Tenedea
+                        reviewsData = parsed.map(review => {
+                            if (review.text) {
+                                review.text = review.text.replace(/@Marderial/g, '@Tenedea');
+                            }
+                            return review;
+                        });
+                        // Сохраняем обновлённые данные обратно в localStorage
+                        saveReviews();
+                        return;
+                    }
+                } catch (e) {}
+            }
+            // Если данных нет или они повреждены — генерируем заново
+            reviewsData = generateReviews(TOTAL_REVIEWS);
+            saveReviews();
+        }
+
+        function saveReviews() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(reviewsData));
+            } catch (e) {}
+        }
+
+        loadReviews();
+
+        const container = document.getElementById('reviewsContainer');
+        const counterSpan = document.getElementById('reviewCounter');
+
+        function renderReviews() {
+            let html = '';
+            reviewsData.forEach(review => {
+                let textWithMentions = review.text.replace(
+                    /(@\w+)/g,
+                    '<span class="mention">$1</span>'
+                );
+                const starsHtml = '★'.repeat(5);
+                const newClass = review.isNew ? ' new-review' : '';
+                html += `
+                    <div class="review-card${newClass}" key="${review.id}">
+                        <div class="review-header">
+                            <div class="review-avatar">${review.avatar || '👤'}</div>
+                            <span class="review-username">${review.username}</span>
+                            <span class="review-date">${review.date}</span>
+                        </div>
+                        <div class="review-text">${textWithMentions}</div>
+                        <div class="review-stars">${starsHtml}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            counterSpan.textContent = reviewsData.length;
+        }
+
+        renderReviews();
+
+        // ---- Модальное окно ----
+        const modalOverlay = document.getElementById('modalOverlay');
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const submitBtn = document.getElementById('submitReviewBtn');
+        const reviewUsernameInput = document.getElementById('reviewUsername');
+        const reviewTextInput = document.getElementById('reviewText');
+        const starsSelect = document.getElementById('starsSelect');
+        let selectedStars = 5;
+
+        const starEls = starsSelect.querySelectorAll('.star');
+        starEls.forEach(el => {
+            el.addEventListener('click', function() {
+                const val = parseInt(this.dataset.value);
+                selectedStars = val;
+                starEls.forEach(s => s.classList.remove('active'));
+                for (let i = 0; i < val; i++) {
+                    starEls[i].classList.add('active');
+                }
+            });
+        });
+        starEls.forEach(s => s.classList.remove('active'));
+        for (let i = 0; i < 5; i++) starEls[i].classList.add('active');
+
+        function openModal() {
+            modalOverlay.classList.add('active');
+            reviewUsernameInput.value = '';
+            reviewTextInput.value = '';
+            selectedStars = 5;
+            starEls.forEach(s => s.classList.remove('active'));
+            for (let i = 0; i < 5; i++) starEls[i].classList.add('active');
+            reviewUsernameInput.focus();
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+        }
+
+        openModalBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        submitBtn.addEventListener('click', function() {
+            let username = reviewUsernameInput.value.trim();
+            if (!username) {
+                alert('Введите ваш Telegram username 😊');
+                return;
+            }
+            if (!username.startsWith('@')) {
+                username = '@' + username;
+            }
+
+            const text = reviewTextInput.value.trim();
+            if (!text) {
+                alert('Напишите текст отзыва 😊');
+                return;
+            }
+
+            const now = new Date();
+            const dateStr = 'Сегодня, ' + now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+            let finalText = text;
+            if (!finalText.includes('@Tenedea')) {
+                finalText += ' Спасибо @Tenedea!';
+            }
+
+            const newReview = {
+                id: Date.now() + Math.random() * 1000,
+                username: username,
+                date: dateStr,
+                text: finalText,
+                stars: selectedStars,
+                avatar: ['👤', '⭐', '🔥', '💎', '🚀', '🤝', '✅', '✨', '💪', '🏆'][randomInt(0, 9)],
+                isNew: true
+            };
+
+            reviewsData.unshift(newReview);
+            saveReviews();
+            renderReviews();
+            closeModal();
+
+            setTimeout(() => {
+                const firstCard = container.querySelector('.review-card');
+                if (firstCard) {
+                    firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 200);
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        console.log(`✅ Загружено ${reviewsData.length} отзывов. Все упоминания заменены на @Tenedea.`);
+    })();
+</script>
+
+</body>
+</html>
